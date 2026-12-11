@@ -38,15 +38,17 @@ The file tools are read-only and only work inside the folders you allow ("roots"
 
 ## Set up the phone
 
+> If `node` fails with `CANNOT LINK EXECUTABLE ... libicu...so not found`, your packages are out of step. Run `pkg upgrade -y && pkg reinstall nodejs`.
+
 1. **Install Termux** from [F-Droid](https://f-droid.org/packages/com.termux/) or [GitHub releases](https://github.com/termux/termux-app/releases). The Play Store build is outdated.
 2. **Install the tools and give Termux storage access:**
    ```sh
-   pkg update && pkg install nodejs git
+   pkg upgrade -y && pkg install nodejs git gh
    termux-setup-storage        # tap "Allow"; creates ~/storage/shared
    ```
-3. **Get the server and build it:**
+3. **Get the server and build it.** If the repo is private, sign in first with `gh auth login` (choose HTTPS, let it set up Git, log in with the browser):
    ```sh
-   git clone https://github.com/SagarSawlani/Claude_to_Termux.git
+   gh repo clone SagarSawlani/Claude_to_Termux
    cd Claude_to_Termux
    npm install
    npm run build
