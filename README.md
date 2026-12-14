@@ -50,7 +50,7 @@ The file tools are read-only and only work inside the folders you allow ("roots"
    ```sh
    gh repo clone SagarSawlani/Claude_to_Termux
    cd Claude_to_Termux
-   npm install
+   npm ci
    npm run build
    ```
 4. **Make a config and token:**
